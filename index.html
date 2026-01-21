@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار العبارات الجبرية - جمع وطرح العبارات الخطية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* إعادة الضبط الأساسية */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        /* تخصيص الخط العربي */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --text-color: #333;
+            --border-radius: 12px;
+            --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* تنسيق الحاوية الرئيسية */
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--box-shadow);
+            margin-top: 20px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        /* الترويسة */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 3px solid var(--primary-color);
+            position: relative;
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            width: 50%;
+            height: 5px;
+            background-color: var(--secondary-color);
+            border-radius: 5px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::before, h1::after {
+            content: "🧮";
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+        }
+        
+        h1::before {
+            right: -50px;
+        }
+        
+        h1::after {
+            left: -50px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* منطقة معلومات الاختبار */
+        .quiz-info {
+            display: flex;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            border: 2px solid rgba(52, 152, 219, 0.2);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .info-item {
+            text-align: center;
+            flex: 1;
+            padding: 0 10px;
+        }
+        
+        .info-label {
+            font-size: 1rem;
+            color: var(--dark-color);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .info-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* شريط التقدم */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background-color: #e0e0e0;
+            border-radius: 6px;
+            margin: 25px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        /* منطقة السؤال */
+        .question-container {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            border: 2px solid rgba(52, 152, 219, 0.1);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .question-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .question-number {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        
+        .question-number i {
+            margin-left: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .question-text {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+        
+        /* التعبيرات الرياضية - إصلاح الاتجاه */
+        .math-expression {
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px solid rgba(52, 152, 219, 0.2);
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            direction: ltr;
+            text-align: center;
+            unicode-bidi: embed;
+            font-weight: 600;
+            display: inline-block;
+            min-width: 200px;
+        }
+        
+        /* منطقة الخيارات */
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        @media (min-width: 768px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .option {
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80px;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+        }
+        
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .option.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(52, 152, 219, 0.05);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.2);
+        }
+        
+        .option.correct {
+            border-color: var(--secondary-color);
+            background-color: rgba(46, 204, 113, 0.1);
+            animation: correctPulse 0.5s;
+        }
+        
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+        
+        .option.wrong {
+            border-color: var(--danger-color);
+            background-color: rgba(231, 76, 60, 0.1);
+            animation: wrongShake 0.5s;
+        }
+        
+        @keyframes wrongShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .option-number {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #f0f0f0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        /* منطقة التغذية الراجعة */
+        .feedback-container {
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 25px 0;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback-container.correct {
+            background-color: rgba(46, 204, 113, 0.15);
+            border: 2px solid var(--secondary-color);
+            color: #27ae60;
+        }
+        
+        .feedback-container.wrong {
+            background-color: rgba(231, 76, 60, 0.15);
+            border: 2px solid var(--danger-color);
+            color: #c0392b;
+        }
+        
+        /* منطقة الأزرار */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 15px 35px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .next-btn, .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .next-btn:hover, .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(52, 152, 219, 0.4);
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, var(--warning-color), #e67e22);
+            color: white;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(243, 156, 18, 0.4);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        
+        /* منطقة النتيجة */
+        .result-container {
+            text-align: center;
+            padding: 50px;
+            display: none;
+            animation: resultAppear 0.8s;
+        }
+        
+        @keyframes resultAppear {
+            0% { opacity: 0; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .result-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .result-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .result-score {
+            font-size: 5rem;
+            font-weight: bold;
+            margin: 40px 0;
+            color: var(--secondary-color);
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+            animation: scorePulse 2s infinite;
+        }
+        
+        @keyframes scorePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .result-message {
+            font-size: 1.6rem;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            color: #555;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--secondary-color);
+        }
+        
+        /* المؤثرات المرئية */
+        .star {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: #ffeb3b;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: starFloat linear forwards;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        @keyframes starFloat {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .red-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, rgba(231, 76, 60, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            z-index: 50;
+            animation: redFlash 0.8s ease-out;
+        }
+        
+        @keyframes redFlash {
+            0% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+        
+        /* عناصر التحكم في الصوت */
+        .sound-control {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            z-index: 1000;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+        
+        .sound-control:hover {
+            transform: scale(1.1);
+            background-color: white;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* التذييل */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+        
+        /* رسالة البدء */
+        .start-message {
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            max-width: 800px;
+            margin: 50px auto;
+            border: 3px solid var(--primary-color);
+        }
+        
+        .start-message h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .start-btn {
+            background: linear-gradient(135deg, var(--secondary-color), #27ae60);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            margin-top: 30px;
+        }
+        
+        /* نصائح للمستخدم */
+        .tips {
+            background-color: #e8f4fc;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            border-right: 5px solid var(--primary-color);
+        }
+        
+        .tips h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tips ul {
+            padding-right: 20px;
+        }
+        
+        .tips li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-right: 25px;
+        }
+        
+        .tips li::before {
+            content: "✓";
+            position: absolute;
+            right: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- التحكم في الصوت -->
+    <div class="sound-control" id="sound-toggle" title="تشغيل/إيقاف الصوت">
+        <i class="fas fa-volume-up"></i>
+    </div>
+    
+    <!-- الضوء الأحمر للتحذير -->
+    <div class="red-light" id="red-light"></div>
+    
+    <!-- رسالة البدء -->
+    <div class="start-message" id="start-message">
+        <h2><i class="fas fa-graduation-cap"></i> اختبار العبارات الجبرية الخطية</h2>
+        <p>مرحباً بك في اختبار جمع وطرح العبارات الجبرية الخطية للصف السابع!</p>
+        <p>يتكون الاختبار من 5 أسئلة، ولديك 5 دقائق للإجابة على جميع الأسئلة.</p>
+        
+        <div class="tips">
+            <h3><i class="fas fa-lightbulb"></i> نصائح قبل البدء:</h3>
+            <ul>
+                <li>اقرأ كل سؤال بعناية قبل الإجابة</li>
+                <li>تذكر قواعد جمع وطرح الحدود المتشابهة</li>
+                <li>استخدم خاصية التوزيع عند الحاجة</li>
+                <li>يمكنك اختيار إجابة بالنقر عليها أو باستخدام الأرقام 1-4</li>
+            </ul>
+        </div>
+        
+        <button class="start-btn" id="start-btn">
+            <i class="fas fa-play"></i> بدء الاختبار
+        </button>
+    </div>
+    
+    <!-- منطقة الاختبار الرئيسية -->
+    <div class="container" id="quiz-container" style="display: none;">
+        <header>
+            <h1>اختبار العبارات الجبرية</h1>
+            <p class="subtitle">اختبر مهاراتك في جمع وطرح العبارات الجبرية الخطية</p>
+        </header>
+        
+        <div class="quiz-info">
+            <div class="info-item">
+                <div class="info-label">السؤال الحالي</div>
+                <div class="info-value" id="current-question">1</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">الدرجة</div>
+                <div class="info-value" id="score">0</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">الوقت المتبقي</div>
+                <div class="info-value" id="timer">05:00</div>
+            </div>
+        </div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        
+        <div id="quiz-area"></div>
+        
+        <div class="feedback-container" id="feedback"></div>
+        
+        <div class="buttons-container">
+            <button id="next-btn" class="next-btn" disabled>
+                <i class="fas fa-arrow-left"></i> <span>السؤال التالي</span>
+            </button>
+            <button id="submit-btn" class="submit-btn" style="display: none;">
+                <i class="fas fa-trophy"></i> <span>عرض النتيجة</span>
+            </button>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <h2 class="result-title"><i class="fas fa-award"></i> نتيجة الاختبار</h2>
+            <div class="result-score" id="final-score">0/5</div>
+            <div class="result-message" id="result-message"></div>
+            <button id="play-again-btn" class="restart-btn">
+                <i class="fas fa-redo"></i> <span>العب مرة أخرى</span>
+            </button>
+        </div>
+    </div>
+    
+    <footer>
+        <p>تم تصميم هذا الاختبار لتعزيز مهارات الجبر للصف السابع المتوسط <span class="heart">❤️</span></p>
+        <p>جميع المؤثرات تعمل مباشرة في المتصفح بدون الحاجة إلى اتصال إنترنت</p>
+    </footer>
+
+    <script>
+        // ==================== نظام الصوت البسيط ====================
+        class SoundSystem {
+            constructor() {
+                this.isSoundOn = true;
+                this.audioContext = null;
+                this.init();
+            }
+            
+            init() {
+                try {
+                    // محاولة إنشاء سياق الصوت
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) {
+                        this.audioContext = new AudioContext();
+                    }
+                } catch (error) {
+                    console.log("المتصفح لا يدعم Web Audio API، سيتم استخدام أصوات بديلة");
+                }
+            }
+            
+            toggleSound() {
+                this.isSoundOn = !this.isSoundOn;
+                const icon = document.getElementById('sound-toggle').querySelector('i');
+                icon.className = this.isSoundOn ? 'fas fa-volume-up' : 'fas fa-volume-mute';
+                return this.isSoundOn;
+            }
+            
+            playCorrectSound() {
+                if (!this.isSoundOn) return;
+                
+                try {
+                    if (this.audioContext && this.audioContext.state !== 'closed') {
+                        const oscillator = this.audioContext.createOscillator();
+                        const gainNode = this.audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(this.audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(523.25, this.audioContext.currentTime);
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.3, this.audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 0.5);
+                        
+                        oscillator.start(this.audioContext.currentTime);
+                        oscillator.stop(this.audioContext.currentTime + 0.5);
+                    }
+                } catch (error) {
+                    console.log("تعذر تشغيل الصوت الصحيح");
+                }
+            }
+            
+            playWrongSound() {
+                if (!this.isSoundOn) return;
+                
+                try {
+                    if (this.audioContext && this.audioContext.state !== 'closed') {
+                        const oscillator = this.audioContext.createOscillator();
+                        const gainNode = this.audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(this.audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(220, this.audioContext.currentTime);
+                        oscillator.type = 'sawtooth';
+                        
+                        gainNode.gain.setValueAtTime(0.3, this.audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 0.8);
+                        
+                        oscillator.start(this.audioContext.currentTime);
+                        oscillator.stop(this.audioContext.currentTime + 0.8);
+                    }
+                } catch (error) {
+                    console.log("تعذر تشغيل الصوت الخاطئ");
+                }
+            }
+            
+            playClickSound() {
+                if (!this.isSoundOn) return;
+                
+                try {
+                    if (this.audioContext && this.audioContext.state !== 'closed') {
+                        const oscillator = this.audioContext.createOscillator();
+                        const gainNode = this.audioContext.createGain();
+                        
+                        oscillator.connect(gainNode);
+                        gainNode.connect(this.audioContext.destination);
+                        
+                        oscillator.frequency.setValueAtTime(800, this.audioContext.currentTime);
+                        oscillator.type = 'sine';
+                        
+                        gainNode.gain.setValueAtTime(0.1, this.audioContext.currentTime);
+                        gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 0.05);
+                        
+                        oscillator.start(this.audioContext.currentTime);
+                        oscillator.stop(this.audioContext.currentTime + 0.05);
+                    }
+                } catch (error) {
+                    console.log("تعذر تشغيل صوت النقر");
+                }
+            }
+        }
+
+        // ==================== الأسئلة والإجابات الصحيحة ====================
+        const questions = [
+            {
+                question: "ما نتيجة جمع العبارتين التاليتين؟",
+                expression: "(3x + 5) + (2x - 7)",
+                options: [
+                    "5x - 2",
+                    "5x + 12", 
+                    "x - 2",
+                    "6x - 2"
+                ],
+                correct: 0,
+                explanation: "لجمع العبارتين، نجمع الحدود المتشابهة:<br>حدود x: 3x + 2x = 5x<br>الحدود الثابتة: 5 + (-7) = -2<br>إذن النتيجة: 5x - 2"
+            },
+            {
+                question: "ما نتيجة تبسيط العبارة التالية؟",
+                expression: "3(2y + 1) - 2(y - 4)",
+                options: [
+                    "4y + 11",
+                    "4y + 5", 
+                    "8y + 11",
+                    "8y + 5"
+                ],
+                correct: 0,
+                explanation: "نطبق خاصية التوزيع أولاً:<br>3(2y+1) = 6y + 3<br>-2(y-4) = -2y + 8<br>ثم نجمع الحدود المتشابهة:<br>6y - 2y = 4y<br>3 + 8 = 11<br>إذن النتيجة: 4y + 11"
+            },
+            {
+                question: "ما نتيجة طرح العبارتين التاليتين؟",
+                expression: "(5a + 3b) - (2a - b)",
+                options: [
+                    "3a + 4b",
+                    "3a + 2b",
+                    "7a + 4b", 
+                    "7a + 2b"
+                ],
+                correct: 0,
+                explanation: "نوزع الإشارة السالبة على القوس الثاني:<br>(5a + 3b) - 2a + b<br>ثم نجمع الحدود المتشابهة:<br>حدود a: 5a - 2a = 3a<br>حدود b: 3b + b = 4b<br>إذن النتيجة: 3a + 4b"
+            },
+            {
+                question: "بسّط العبارة التالية:",
+                expression: "2x + 3y - x + 4y",
+                options: [
+                    "x + 7y",
+                    "3x + 7y",
+                    "x - y",
+                    "3x - y"
+                ],
+                correct: 0,
+                explanation: "نجمع الحدود المتشابهة:<br>حدود x: 2x - x = x<br>حدود y: 3y + 4y = 7y<br>إذن النتيجة: x + 7y"
+            },
+            {
+                question: "ما قيمة العبارة التالية إذا كانت س = 2؟",
+                expression: "3x² - 2x + 4",
+                options: [
+                    "12",
+                    "10",
+                    "8", 
+                    "6"
+                ],
+                correct: 0,
+                explanation: "نعوض س = 2 في العبارة:<br>3(2)² - 2(2) + 4<br>= 3(4) - 4 + 4<br>= 12 - 4 + 4<br>= 12"
+            }
+        ];
+
+        // ==================== متغيرات اللعبة ====================
+        let currentQuestion = 0;
+        let score = 0;
+        let timeLeft = 300; // 5 دقائق بالثواني
+        let timerInterval;
+        let selectedOption = null;
+        let gameCompleted = false;
+        let soundSystem;
+
+        // ==================== عناصر DOM ====================
+        const elements = {
+            startMessage: document.getElementById('start-message'),
+            quizContainer: document.getElementById('quiz-container'),
+            quizArea: document.getElementById('quiz-area'),
+            feedback: document.getElementById('feedback'),
+            nextBtn: document.getElementById('next-btn'),
+            submitBtn: document.getElementById('submit-btn'),
+            playAgainBtn: document.getElementById('play-again-btn'),
+            resultContainer: document.getElementById('result-container'),
+            currentQuestionEl: document.getElementById('current-question'),
+            scoreEl: document.getElementById('score'),
+            timerEl: document.getElementById('timer'),
+            progressBar: document.getElementById('progress-bar'),
+            finalScoreEl: document.getElementById('final-score'),
+            resultMessageEl: document.getElementById('result-message'),
+            soundToggle: document.getElementById('sound-toggle'),
+            redLight: document.getElementById('red-light'),
+            startBtn: document.getElementById('start-btn')
+        };
+
+        // ==================== تهيئة اللعبة ====================
+        function initGame() {
+            currentQuestion = 0;
+            score = 0;
+            timeLeft = 300;
+            selectedOption = null;
+            gameCompleted = false;
+            
+            // تهيئة نظام الصوت
+            soundSystem = new SoundSystem();
+            
+            // تحديث واجهة المستخدم
+            elements.scoreEl.textContent = score;
+            elements.currentQuestionEl.textContent = currentQuestion + 1;
+            updateTimerDisplay();
+            updateProgressBar();
+            
+            // إخفاء وإظهار العناصر
+            elements.startMessage.style.display = 'none';
+            elements.quizContainer.style.display = 'block';
+            elements.resultContainer.style.display = 'none';
+            elements.submitBtn.style.display = 'none';
+            elements.nextBtn.style.display = 'flex';
+            elements.nextBtn.disabled = true;
+            elements.feedback.style.display = 'none';
+            
+            // تحميل السؤال الأول
+            loadQuestion();
+            
+            // بدء المؤقت
+            startTimer();
+        }
+
+        // ==================== تحميل السؤال ====================
+        function loadQuestion() {
+            const question = questions[currentQuestion];
+            
+            // إنشاء خيارات مع أرقام
+            const optionsHTML = question.options.map((option, index) => {
+                const optionNumber = index + 1;
+                return `
+                    <div class="option" data-index="${index}">
+                        <div class="option-number">${optionNumber}</div>
+                        <span class="option-text" dir="ltr">${option}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            elements.quizArea.innerHTML = `
+                <div class="question-container">
+                    <div class="question-number">
+                        <i class="fas fa-question-circle"></i> السؤال ${currentQuestion + 1} من ${questions.length}
+                    </div>
+                    <div class="question-text">${question.question}</div>
+                    <div class="math-expression">${question.expression}</div>
+                    <div class="options-container" id="options-container">
+                        ${optionsHTML}
+                    </div>
+                </div>
+            `;
+            
+            // إضافة مستمعي الأحداث للخيارات
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', selectOption);
+            });
+            
+            // تحديث واجهة المستخدم
+            elements.currentQuestionEl.textContent = currentQuestion + 1;
+            updateProgressBar();
+            
+            // تحديث الأزرار
+            if (currentQuestion === questions.length - 1) {
+                elements.nextBtn.style.display = 'none';
+                elements.submitBtn.style.display = 'flex';
+                elements.submitBtn.disabled = true;
+            } else {
+                elements.nextBtn.style.display = 'flex';
+                elements.submitBtn.style.display = 'none';
+            }
+        }
+
+        // ==================== اختيار إجابة ====================
+        function selectOption(e) {
+            if (gameCompleted) return;
+            
+            // تشغيل صوت النقر
+            if (soundSystem) {
+                soundSystem.playClickSound();
+            }
+            
+            const selected = e.currentTarget;
+            const optionIndex = parseInt(selected.dataset.index);
+            
+            // إزالة التحديد السابق
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // تحديد الخيار الجديد
+            selected.classList.add('selected');
+            selectedOption = optionIndex;
+            elements.nextBtn.disabled = false;
+            
+            if (currentQuestion === questions.length - 1) {
+                elements.submitBtn.disabled = false;
+            }
+        }
+
+        // ==================== التحقق من الإجابة ====================
+        function checkAnswer() {
+            if (selectedOption === null) return;
+            
+            const question = questions[currentQuestion];
+            const options = document.querySelectorAll('.option');
+            
+            // تعطيل جميع الخيارات
+            options.forEach(opt => {
+                opt.style.pointerEvents = 'none';
+            });
+            
+            // تلوين الإجابات
+            options.forEach((opt, index) => {
+                if (index === question.correct) {
+                    opt.classList.add('correct');
+                } else if (index === selectedOption && selectedOption !== question.correct) {
+                    opt.classList.add('wrong');
+                }
+            });
+            
+            // عرض التغذية الراجعة
+            if (selectedOption === question.correct) {
+                elements.feedback.innerHTML = `
+                    <div><i class="fas fa-check-circle"></i> أحسنت يا صديقي! إجابة صحيحة</div>
+                    <div style="margin-top: 15px; font-size: 1.1rem; font-weight: normal; text-align: right;">${question.explanation}</div>
+                `;
+                elements.feedback.className = 'feedback-container correct';
+                
+                // زيادة النقاط
+                score++;
+                elements.scoreEl.textContent = score;
+                
+                // تشغيل الصوت والمؤثرات
+                if (soundSystem) {
+                    soundSystem.playCorrectSound();
+                }
+                createStars(15);
+                
+            } else {
+                elements.feedback.innerHTML = `
+                    <div><i class="fas fa-times-circle"></i> لا باس، حاول مرة أخرى!</div>
+                    <div style="margin-top: 15px; font-size: 1.1rem; font-weight: normal; text-align: right;">${question.explanation}</div>
+                `;
+                elements.feedback.className = 'feedback-container wrong';
+                
+                // تشغيل الصوت والمؤثرات
+                if (soundSystem) {
+                    soundSystem.playWrongSound();
+                }
+                showRedLight();
+            }
+            
+            elements.feedback.style.display = 'block';
+            elements.nextBtn.disabled = false;
+            
+            if (currentQuestion === questions.length - 1) {
+                elements.submitBtn.disabled = true;
+            }
+        }
+
+        // ==================== مؤثرات النجوم ====================
+        function createStars(count) {
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.width = `${Math.random() * 30 + 10}px`;
+                star.style.height = star.style.width;
+                star.style.background = `hsl(${Math.random() * 60 + 30}, 100%, 60%)`;
+                
+                const duration = Math.random() * 2 + 1;
+                star.style.animation = `starFloat ${duration}s linear forwards`;
+                
+                document.body.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, duration * 1000);
+            }
+        }
+
+        // ==================== ضوء أحمر ====================
+        function showRedLight() {
+            elements.redLight.style.animation = 'none';
+            void elements.redLight.offsetWidth; // إعادة التحميل
+            elements.redLight.style.animation = 'redFlash 0.8s ease-out';
+        }
+
+        // ==================== دوال المساعدة ====================
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeLeft <= 0 || gameCompleted) {
+                    clearInterval(timerInterval);
+                    if (!gameCompleted) {
+                        endGame();
+                    }
+                    return;
+                }
+                timeLeft--;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            elements.timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // تغيير اللون عندما يقل الوقت عن دقيقة
+            if (timeLeft < 60) {
+                elements.timerEl.style.color = '#e74c3c';
+            } else {
+                elements.timerEl.style.color = '#3498db';
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            elements.progressBar.style.width = `${progress}%`;
+        }
+
+        function nextQuestion() {
+            if (soundSystem) {
+                soundSystem.playClickSound();
+            }
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                elements.feedback.style.display = 'none';
+                loadQuestion();
+                elements.nextBtn.disabled = true;
+            }
+        }
+
+        function endGame() {
+            gameCompleted = true;
+            clearInterval(timerInterval);
+            
+            // إخفاء عناصر اللعبة
+            elements.quizArea.style.display = 'none';
+            elements.feedback.style.display = 'none';
+            elements.nextBtn.style.display = 'none';
+            elements.submitBtn.style.display = 'none';
+            
+            // عرض النتيجة
+            elements.resultContainer.style.display = 'block';
+            elements.finalScoreEl.textContent = `${score}/${questions.length}`;
+            
+            // تحديد رسالة النتيجة
+            let message = '';
+            if (score === questions.length) {
+                message = '🎊 مذهل! لقد أتقنت جمع وطرح العبارات الجبرية تماماً! أنت عبقري الرياضيات!';
+                createStars(30);
+            } else if (score >= 4) {
+                message = '👏 ممتاز! لديك فهم قوي للعبارات الجبرية. استمر في التمرين!';
+                createStars(20);
+            } else if (score >= 3) {
+                message = '👍 جيد جداً! تحتاج لبعض التمرين الإضافي لتصبح محترفاً.';
+            } else {
+                message = '💡 لا تقلق! الرياضيات تحتاج للممارسة. راجع الدرس وحاول مرة أخرى!';
+            }
+            
+            elements.resultMessageEl.textContent = message;
+        }
+
+        // ==================== إعداد مستمعي الأحداث ====================
+        function setupEventListeners() {
+            // زر البدء
+            elements.startBtn.addEventListener('click', initGame);
+            
+            // زر التالي
+            elements.nextBtn.addEventListener('click', () => {
+                if (selectedOption === null) {
+                    alert('يرجى اختيار إجابة قبل الانتقال للسؤال التالي');
+                    return;
+                }
+                
+                if (elements.feedback.style.display === 'none') {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            });
+            
+            // زر عرض النتيجة
+            elements.submitBtn.addEventListener('click', () => {
+                if (selectedOption === null) {
+                    alert('يرجى اختيار إجابة قبل عرض النتيجة');
+                    return;
+                }
+                
+                if (elements.feedback.style.display === 'none') {
+                    checkAnswer();
+                    setTimeout(() => endGame(), 2000);
+                } else {
+                    endGame();
+                }
+            });
+            
+            // زر اللعب مرة أخرى
+            elements.playAgainBtn.addEventListener('click', () => {
+                location.reload();
+            });
+            
+            // تبديل الصوت
+            elements.soundToggle.addEventListener('click', () => {
+                if (soundSystem) {
+                    soundSystem.toggleSound();
+                }
+            });
+            
+            // دعم لوحة المفاتيح
+            document.addEventListener('keydown', (e) => {
+                if (gameCompleted) return;
+                
+                // اختيار الإجابات بالأرقام 1-4
+                if (e.key >= '1' && e.key <= '4') {
+                    const index = parseInt(e.key) - 1;
+                    const options = document.querySelectorAll('.option');
+                    if (index < options.length) {
+                        options[index].click();
+                    }
+                }
+                
+                // زر Enter للتحكم
+                if (e.key === 'Enter') {
+                    if (elements.feedback.style.display === 'none' && selectedOption !== null) {
+                        if (currentQuestion === questions.length - 1) {
+                            elements.submitBtn.click();
+                        } else {
+                            elements.nextBtn.click();
+                        }
+                    }
+                }
+                
+                // مفتاح المسافة لتبديل الصوت
+                if (e.key === ' ' && soundSystem) {
+                    e.preventDefault();
+                    soundSystem.toggleSound();
+                }
+                
+                // مفاتيح الأسهم للتنقل
+                if (e.key === 'ArrowRight' && !elements.nextBtn.disabled && elements.nextBtn.style.display !== 'none') {
+                    elements.nextBtn.click();
+                }
+            });
+        }
+
+        // ==================== بدء التطبيق ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('تم تحميل الصفحة بنجاح!');
+            
+            // التحقق من صحة الإجابات
+            console.log('=== تدقيق الإجابات الصحيحة ===');
+            questions.forEach((q, i) => {
+                console.log(`السؤال ${i+1}: ${q.expression}`);
+                console.log(`الإجابة الصحيحة (الخيار ${q.correct + 1}): ${q.options[q.correct]}`);
+            });
+            
+            // إعداد مستمعي الأحداث
+            setupEventListeners();
+        });
+    </script>
+</body>
+</html>
